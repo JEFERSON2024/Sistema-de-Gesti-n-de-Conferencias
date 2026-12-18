@@ -1,0 +1,4 @@
+@model IEnumerable<Asistente>
+@{ ViewData["Title"] = "Asistentes"; }
+<div class="page-head"><div><span class="eyebrow">PARTICIPANTES</span><h1>Asistentes</h1><p>Directorio de personas registradas.</p></div><a class="btn primary" asp-action="Create">+ Nuevo asistente</a></div>
+@if(!Model.Any()){<div class="empty">No hay asistentes registrados. <a asp-action="Create">Registrar asistente</a></div>}else{<div class="table-wrap"><table><thead><tr><th>Nombre completo</th><th>Correo electrónico</th><th>Teléfono</th><th>Inscripciones</th><th>Acciones</th></tr></thead><tbody>@foreach(var a in Model){<tr><td><strong>@a.Nombre @a.Apellido</strong></td><td>@a.Email</td><td>@(a.Telefono ?? "—")</td><td><span class="pill">@a.Inscripciones.Count</span></td><td class="actions"><a asp-action="Edit" asp-route-id="@a.AsistenteId">Editar</a><a class="danger-link" asp-action="Delete" asp-route-id="@a.AsistenteId">Eliminar</a></td></tr>}</tbody></table></div>}

@@ -1,0 +1,3 @@
+@model Asistente
+@{ ViewData["Title"] = "Eliminar asistente"; }
+<div class="form-shell"><span class="eyebrow">CONFIRMACIÓN</span><h1>Eliminar asistente</h1><p>¿Seguro que deseas eliminar a <strong>@Model.Nombre @Model.Apellido</strong>? También se eliminarán sus inscripciones.</p><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@Model.AsistenteId"/><div class="form-actions"><a class="btn secondary" asp-action="Index">Cancelar</a><button class="btn danger" type="submit">Sí, eliminar</button></div></form></div>
